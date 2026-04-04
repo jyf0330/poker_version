@@ -1,0 +1,132 @@
+{
+  "layout_name": "default_8max",
+  "description": "Fixed-layout 8-max Texas Hold'em table screenshot config.",
+  "template_set": "default_8max",
+  "image_size": {
+    "width": 166,
+    "height": 304
+  },
+  "hero": {
+    "seat": 0,
+    "name": "hero",
+    "position": "SB",
+    "status": "unknown"
+  },
+  "defaults": {
+    "stage": "unknown",
+    "action_on": null
+  },
+  "regions": {
+    "hero_cards_group": { "x": 52, "y": 262, "w": 51, "h": 34 },
+    "hero_cards": [
+      { "x": 42, "y": 264, "w": 20, "h": 30 },
+      { "x": 64, "y": 264, "w": 20, "h": 30 }
+    ],
+    "board_cards_group": { "x": 33, "y": 136, "w": 100, "h": 24 },
+    "board_cards": [],
+    "pot": { "x": 61, "y": 156, "w": 42, "h": 14 },
+    "current_bet": { "x": 72, "y": 145, "w": 26, "h": 12 },
+    "action_marker": { "x": 86, "y": 224, "w": 12, "h": 12 }
+  },
+  "seats": [
+    {
+      "seat": 0,
+      "name": "hero",
+      "position": "SB",
+      "default_status": "unknown",
+      "avatar": { "x": 72, "y": 218, "w": 28, "h": 28 },
+      "chips": { "x": 67, "y": 243, "w": 34, "h": 12 },
+      "chips_search": { "x": 66, "y": 241, "w": 44, "h": 21 },
+      "bet": { "x": 92, "y": 214, "w": 12, "h": 12 },
+      "dealer": null,
+      "status": { "x": 60, "y": 206, "w": 46, "h": 12 },
+      "empty_marker": null
+    },
+    {
+      "seat": 1,
+      "name": "",
+      "position": "BB",
+      "default_status": "unknown",
+      "avatar": { "x": 131, "y": 205, "w": 28, "h": 28 },
+      "chips": { "x": 128, "y": 232, "w": 30, "h": 12 },
+      "bet": { "x": 118, "y": 214, "w": 12, "h": 12 },
+      "dealer": null,
+      "status": { "x": 118, "y": 195, "w": 40, "h": 12 },
+      "empty_marker": null
+    },
+    {
+      "seat": 2,
+      "name": "",
+      "position": "UTG",
+      "default_status": "unknown",
+      "avatar": { "x": 132, "y": 122, "w": 28, "h": 28 },
+      "chips": { "x": 130, "y": 149, "w": 28, "h": 12 },
+      "chips_search": { "x": 132, "y": 142, "w": 24, "h": 16 },
+      "bet": null,
+      "dealer": null,
+      "status": { "x": 116, "y": 107, "w": 44, "h": 14 },
+      "empty_marker": null
+    },
+    {
+      "seat": 3,
+      "name": "",
+      "position": "UTG+1",
+      "default_status": "unknown",
+      "avatar": { "x": 127, "y": 63, "w": 28, "h": 28 },
+      "chips": { "x": 128, "y": 89, "w": 24, "h": 12 },
+      "bet": null,
+      "dealer": { "x": 150, "y": 52, "w": 10, "h": 10 },
+      "status": { "x": 111, "y": 45, "w": 48, "h": 14 },
+      "empty_marker": null
+    },
+    {
+      "seat": 4,
+      "name": "",
+      "position": "MP",
+      "default_status": "unknown",
+      "avatar": { "x": 71, "y": 20, "w": 28, "h": 28 },
+      "chips": { "x": 73, "y": 48, "w": 26, "h": 12 },
+      "chips_search": { "x": 70, "y": 44, "w": 31, "h": 16 },
+      "bet": { "x": 84, "y": 70, "w": 12, "h": 12 },
+      "dealer": null,
+      "status": { "x": 58, "y": 6, "w": 48, "h": 14 },
+      "empty_marker": null
+    },
+    {
+      "seat": 5,
+      "name": "",
+      "position": "HJ",
+      "default_status": "unknown",
+      "avatar": { "x": 4, "y": 47, "w": 28, "h": 28 },
+      "chips": { "x": 3, "y": 75, "w": 28, "h": 12 },
+      "bet": { "x": 42, "y": 72, "w": 12, "h": 12 },
+      "dealer": null,
+      "status": { "x": 0, "y": 32, "w": 48, "h": 14 },
+      "empty_marker": null
+    },
+    {
+      "seat": 6,
+      "name": "",
+      "position": "CO",
+      "default_status": "unknown",
+      "avatar": { "x": 0, "y": 98, "w": 32, "h": 32 },
+      "chips": { "x": 0, "y": 130, "w": 32, "h": 12 },
+      "bet": { "x": 42, "y": 123, "w": 12, "h": 12 },
+      "dealer": null,
+      "status": { "x": 0, "y": 84, "w": 48, "h": 14 },
+      "empty_marker": null
+    },
+    {
+      "seat": 7,
+      "name": "",
+      "position": "BTN",
+      "default_status": "unknown",
+      "avatar": { "x": 0, "y": 185, "w": 32, "h": 32 },
+      "chips": { "x": 0, "y": 217, "w": 30, "h": 12 },
+      "bet": null,
+      "dealer": { "x": 31, "y": 214, "w": 10, "h": 10 },
+      "status": { "x": 0, "y": 174, "w": 48, "h": 12 },
+      "empty_marker": null
+    }
+  ]
+}

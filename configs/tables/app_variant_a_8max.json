@@ -1,0 +1,17 @@
+{
+  "layout_name": "app_variant_a_8max",
+  "inherits": "default_8max",
+  "description": "Second fixed-layout 8-max config for another client or shifted coordinates.",
+  "image_size": {
+    "width": 166,
+    "height": 304
+  },
+  "regions": {
+    "hero_cards": [],
+    "board_cards": [],
+    "pot": null,
+    "current_bet": null,
+    "action_marker": null
+  },
+  "seats": []
+}

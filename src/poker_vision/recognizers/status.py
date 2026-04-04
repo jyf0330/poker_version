@@ -1,0 +1,4 @@
+"""
+Seat status recognition module.
+"""
+

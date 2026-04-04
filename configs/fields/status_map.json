@@ -1,0 +1,23 @@
+{
+  "active": [
+    "normal_avatar",
+    "has_cards",
+    "can_act"
+  ],
+  "folded": [
+    "dimmed_avatar",
+    "no_cards"
+  ],
+  "all-in": [
+    "all_in_badge",
+    "no_action_buttons"
+  ],
+  "empty": [
+    "empty_seat_button"
+  ],
+  "sitting-out": [
+    "sit_out_text",
+    "dimmed_avatar"
+  ]
+}
+

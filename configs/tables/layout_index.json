@@ -1,0 +1,26 @@
+{
+  "default": "default_8max",
+  "layouts": [
+    {
+      "name": "default_8max",
+      "path": "configs/tables/default_8max.json",
+      "table_size": "8max",
+      "image_size": {
+        "width": 166,
+        "height": 304
+      },
+      "client": "unknown"
+    },
+    {
+      "name": "app_variant_a_8max",
+      "path": "configs/tables/app_variant_a_8max.json",
+      "table_size": "8max",
+      "image_size": {
+        "width": 166,
+        "height": 304
+      },
+      "client": "variant_a"
+    }
+  ]
+}
+

@@ -1,0 +1,7 @@
+{
+  "template_set": "default_8max",
+  "description": "Digit glyph templates for the default 8-max layout.",
+  "digits_dir": "assets/templates/digits/default_8max/white_on_dark",
+  "style": "white_on_dark"
+}
+
