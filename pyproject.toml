@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "poker-vision"
+version = "0.1.0"
+description = "Parse fixed-layout poker screenshots into structured JSON."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "opencv-python",
+  "Pillow",
+  "rapidocr_onnxruntime",
+  "onnxruntime-directml==1.23.0",
+]
+
+[project.scripts]
+poker-vision = "poker_vision.cli:main"
+poker-vision-gui = "poker_vision.gui:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

@@ -1,5 +1,5 @@
 {
-  "default": "default_8max",
+  "default": "wepoker_mobile_8max",
   "layouts": [
     {
       "name": "default_8max",
@@ -20,7 +20,18 @@
         "height": 304
       },
       "client": "variant_a"
+    },
+    {
+      "name": "wepoker_mobile_8max",
+      "path": "configs/tables/wepoker_mobile_8max.json",
+      "table_size": "8max",
+      "client": "wepoker_mobile",
+      "image_bounds": {
+        "min_width": 430,
+        "max_width": 460,
+        "min_height": 760,
+        "max_height": 790
+      }
     }
   ]
 }
-
