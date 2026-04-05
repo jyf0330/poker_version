@@ -1,0 +1,17 @@
+Windows Registry Editor Version 5.00
+
+; Restore the "New Folder" entry and the "New" context-menu handler used by File Explorer.
+[HKEY_CLASSES_ROOT\Folder\ShellNew]
+"Directory"=""
+"IconPath"="%SystemRoot%\\system32\\shell32.dll,3"
+"ItemName"="@shell32.dll,-30396"
+"MenuText"="@shell32.dll,-30317"
+"NonLFNFileSpec"="@shell32.dll,-30319"
+
+[HKEY_CLASSES_ROOT\Folder\ShellNew\Config]
+"AllDrives"=""
+"IsFolder"=""
+"NoExtension"=""
+
+[HKEY_CLASSES_ROOT\Directory\Background\shellex\ContextMenuHandlers\New]
+@="{D969A300-E7FF-11d0-A93B-00A0C90F2719}"

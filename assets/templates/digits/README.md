@@ -1,6 +1,6 @@
-# Digit Templates
+# 数字模板说明
 
-这里放数字模板。
+这里存放数字模板。
 
 推荐结构：
 
@@ -22,4 +22,3 @@ assets/templates/digits
 - 同一个数字可以放多个变体模板
 - 当前先针对黑底白字的筹码数字条
 - 后续可以再补 `white_on_blue`、`bet_digits` 等子集
-

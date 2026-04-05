@@ -17,6 +17,7 @@
 - `cli-ux-improver`
 - `readme-polish`
 - `python-chinese-comments`
+- `skill-live-sync`
 
 ## 项目目标
 

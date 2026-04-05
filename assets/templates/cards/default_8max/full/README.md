@@ -1,4 +1,4 @@
-# default_8max Full Card Templates
+# default_8max 卡牌模板
 
 把这一套布局下的整张牌模板放到这个目录。
 

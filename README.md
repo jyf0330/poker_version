@@ -1,95 +1,192 @@
-# Texas Poker Image Parser
+# 德州扑克截图解析项目
 
-这个项目用于把固定布局的德州扑克桌面截图解析成结构化 JSON。
-
-## 目标
+这个项目用于把固定布局的德州扑克桌面截图解析成结构化 `JSON`，目标是做到：
 
 - 输入一张截图
-- 按预定义坐标裁切关键区域
-- 识别牌面、筹码、下注、状态、行动位
-- 输出统一 JSON
+- 按布局配置自动裁切关键区域
+- 识别公共牌、手牌、筹码、底池、下注、玩家状态
+- 输出统一格式的结果，方便后续程序直接消费
 
-## 推荐目录结构
+## 当前能力
+
+当前已经支持两类思路：
+
+- 小图固定坐标布局：适合最早那批尺寸固定的样例
+- `WePoker` 手机长图布局：以桌面中心的 `WePoker` 位置为锚点，按相对偏移描述区域
+
+当前主推布局是：
+
+- `wepoker_mobile_8max`
+
+这套布局已经可以直接解析你当前提供的手机长图样例，输出完整的 `JSON` 结构，包含：
+
+- `stage`
+- `board`
+- `pot`
+- `current_bet`
+- `action_on`
+- `hero`
+- `players`
+
+## 目录说明
 
 ```text
 D:\MyProject
 ├─ README.md
+├─ CHANGELOG.md
+├─ pyproject.toml
 ├─ requirements.txt
 ├─ configs
-│  ├─ tables
-│  │  ├─ layout_index.json
-│  │  ├─ default_8max.json
-│  │  └─ app_variant_a_8max.json
-│  └─ fields
-│     └─ status_map.json
+│  └─ tables
+│     ├─ layout_index.json
+│     ├─ default_8max.json
+│     ├─ app_variant_a_8max.json
+│     └─ wepoker_mobile_8max.json
+├─ assets
+│  └─ templates
+│     ├─ cards
+│     ├─ digits
+│     └─ suits
 ├─ samples
 │  ├─ raw
+│  ├─ output
 │  └─ debug
 ├─ src
 │  └─ poker_vision
-│     ├─ __init__.py
 │     ├─ cli.py
-│     ├─ schema.py
 │     ├─ parser.py
+│     ├─ app
+│     ├─ domain
 │     ├─ recognizers
-│     │  ├─ __init__.py
-│     │  ├─ cards.py
-│     │  ├─ chips.py
-│     │  ├─ status.py
-│     │  └─ table.py
+│     ├─ services
 │     └─ utils
-│        ├─ __init__.py
-│        ├─ image.py
-│        └─ io.py
 └─ tests
-   └─ test_layout_loading.py
 ```
 
-## 设计原则
+## 布局设计原则
 
-- `configs/tables/`：放桌面布局坐标。以后换分辨率、换客户端、换座位数，不改老配置，而是新增一个布局配置文件。
-- `configs/tables/layout_index.json`：放布局索引。程序先选布局，再按该布局的坐标裁图。
-- `recognizers/`：按识别能力拆分，不把所有逻辑塞进一个文件。
-- `samples/raw/`：原始截图。
-- `samples/debug/`：运行时导出的裁切图，方便排查识别错误。
-- `schema.py`：统一输出格式，避免后续字段漂移。
+- 所有布局都放在 `configs/tables/`
+- 老布局不直接改坏，新增布局配置文件来扩展
+- `layout_index.json` 负责登记布局
+- 新布局优先使用“锚点 + 相对偏移”写法
+- `wepoker_mobile_8max` 以 `WePoker` 中心为原坐标
 
-## 动态扩展方式
+这样做的好处是：
 
-错误方式：
+- 图片位置变化时，不必改识别主逻辑
+- 新客户端或新分辨率可以单独新增一套布局
+- 以后扩展时主要改配置，不用大改代码
 
-- 图片位置变了，直接修改 `default_8max.json`
+## 识别实现说明
 
-正确方式：
+### 1. 牌面识别
 
-- 保留 `default_8max.json`
-- 新增一个比如 `app_variant_a_8max.json`
-- 在 `layout_index.json` 里登记它的名称、适用分辨率、客户端特征
-- 运行时按名称选择，或者后面做自动匹配
+- hero 手牌支持按单牌区域直接识别
+- 公共牌支持按固定槽位识别
+- 大图模式下使用“牌点 OCR + 花色识别”
+- 花色识别优先使用颜色规则，模板匹配作兜底
 
-这样可以保证：
+### 2. 数字识别
 
-- 老截图仍然可解析
-- 新截图单独走新布局
-- 多客户端/多分辨率可以共存
-- 识别问题更容易回溯
+- 筹码、底池、下注优先走数字 OCR
+- 失败时返回 `null`，避免硬猜
+- 中间数字支持简单纠偏，减少上下两行读反的问题
 
-## 下一步建议
+### 3. 状态识别
 
-1. 先把当前这套截图布局固化成 `default_8max.json`
-2. 再准备一个 `layout_index.json` 作为布局注册表
-3. 以后遇到新布局时，新增一个配置文件，而不是修改旧文件
-4. 实现固定坐标裁切
-5. 先做基础版解析：
-   - hero 手牌
-   - 公共牌
-   - 底池
-   - 当前下注
-   - 各座位筹码
-   - 各座位是否为空
-6. 再补状态识别：
-   - active
-   - folded
-   - all-in
-   - empty
-   - sitting-out
+- 目前主要根据整图 OCR 文本归类
+- 已支持识别 `folded`、`active`、`all-in`、`sitting-out`
+- 还会继续补精度
+
+### 4. 行动位识别
+
+- 优先根据整图中的倒计时文本推断
+- 若没有可靠计时器，则返回 `null`
+
+## 安装
+
+建议使用 Python `3.10+`。
+
+安装依赖：
+
+```powershell
+pip install -r requirements.txt
+```
+
+## 运行
+
+新入口优先：
+
+```powershell
+$env:PYTHONPATH='D:\MyProject\src'
+python -m poker_tracker.main "D:\MyProject\samples\raw\搜狗截图20260404175818.png"
+```
+
+或安装后直接用控制台命令：
+
+```powershell
+poker-tracker "D:\MyProject\samples\raw\搜狗截图20260404175818.png"
+```
+
+默认布局已经切到 `wepoker_mobile_8max`，所以手机长图样例可以直接跑通；如果要显式指定别的布局，继续传 `--layout-name` 即可。
+
+旧入口仍保留为兼容层：
+
+```powershell
+$env:PYTHONPATH='D:\MyProject\src'
+python -m poker_vision.cli "D:\MyProject\samples\raw\搜狗截图20260404175818.png" --layout-name wepoker_mobile_8max
+```
+
+图形测试界面仍然可用：
+
+```powershell
+$env:PYTHONPATH='D:\MyProject\src'
+python -m poker_vision.gui
+```
+
+如果你更习惯双击启动，也可以直接运行：
+
+```text
+D:\MyProject\启动测试界面.bat
+```
+
+界面里已经提供：
+
+- `选择图片`
+- `开始解析`
+- `保存 JSON`
+- `清空结果`
+
+如果要把结果保存到文件：
+
+```powershell
+$env:PYTHONPATH='D:\MyProject\src'
+python -m poker_tracker.main "D:\MyProject\samples\raw\搜狗截图20260404175818.png" | Out-File -Encoding utf8 D:\MyProject\samples\output\result.json
+```
+
+## 示例输出
+
+项目里已经附带本轮样例输出，可参考：
+
+- `samples/output/搜狗截图20260404172516.json`
+- `samples/output/搜狗截图20260404175818.json`
+- `samples/output/搜狗截图20260404175900.json`
+
+## 当前已知问题
+
+- 中文昵称在部分终端预览里可能显示乱码，但文件会按 `utf-8` 输出
+- 个别位置的 `status` 仍可能回落到 `unknown`
+- 某些截图中 `current_bet` 仍需要继续做更细的规则纠偏
+
+## 后续建议
+
+下一阶段建议继续做这几件事：
+
+1. 补齐昵称识别稳定性
+2. 继续细化状态识别
+3. 增加更多布局配置
+4. 为关键布局补自动化测试样例
+
+详细更新记录见：
+
+- `CHANGELOG.md`

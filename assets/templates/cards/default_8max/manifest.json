@@ -1,7 +1,6 @@
 {
   "template_set": "default_8max",
-  "description": "Full-card templates for the default 8-max layout.",
+  "description": "default_8max 布局下的完整卡牌模板集合。",
   "match_type": "full_card_image",
   "cards_dir": "assets/templates/cards/default_8max/full"
 }
-
