@@ -1,0 +1,161 @@
+{
+  "layout_name": "wepoker_mobile_8max",
+  "description": "WePoker 手机长图 8 人桌布局，使用 WePoker 中心锚点和相对偏移定义区域。",
+  "template_set": "wepoker_mobile_8max",
+  "card_recognizer": "mobile_ocr_suit",
+  "anchors": {
+    "wepoker_center": {
+      "mode": "relative",
+      "x_ratio": 0.5,
+      "y_ratio": 0.37
+    }
+  },
+  "image_bounds": {
+    "min_width": 430,
+    "max_width": 460,
+    "min_height": 760,
+    "max_height": 790
+  },
+  "hero": {
+    "seat": 0,
+    "name": "hero",
+    "position": "",
+    "status": "unknown"
+  },
+  "defaults": {
+    "stage": "unknown",
+    "action_on": null
+  },
+  "regions": {
+    "hero_cards": [
+      { "anchor": "wepoker_center", "dx": -46, "dy": 342, "w": 41, "h": 60 },
+      { "anchor": "wepoker_center", "dx": -2, "dy": 342, "w": 41, "h": 60 }
+    ],
+    "board_cards_group": { "anchor": "wepoker_center", "dx": -110, "dy": 25, "w": 220, "h": 90 },
+    "board_cards": [
+      { "anchor": "wepoker_center", "dx": -102, "dy": 39, "w": 40, "h": 60 },
+      { "anchor": "wepoker_center", "dx": -58, "dy": 39, "w": 40, "h": 60 },
+      { "anchor": "wepoker_center", "dx": -14, "dy": 39, "w": 40, "h": 60 },
+      { "anchor": "wepoker_center", "dx": 30, "dy": 39, "w": 40, "h": 60 },
+      { "anchor": "wepoker_center", "dx": 74, "dy": 39, "w": 40, "h": 60 }
+    ],
+    "pot": { "anchor": "wepoker_center", "dx": -56, "dy": -120, "w": 112, "h": 40 },
+    "pot_search": { "anchor": "wepoker_center", "dx": -60, "dy": -124, "w": 120, "h": 48 },
+    "current_bet": { "anchor": "wepoker_center", "dx": -56, "dy": -82, "w": 112, "h": 40 },
+    "current_bet_search": { "anchor": "wepoker_center", "dx": -60, "dy": -86, "w": 120, "h": 48 }
+  },
+  "seats": [
+    {
+      "seat": 0,
+      "name": "hero",
+      "position": "",
+      "default_status": "active",
+      "avatar": { "anchor": "wepoker_center", "dx": -24, "dy": 246, "w": 62, "h": 64 },
+      "chips": { "anchor": "wepoker_center", "dx": -34, "dy": 430, "w": 72, "h": 28 },
+      "chips_search": { "anchor": "wepoker_center", "dx": -40, "dy": 425, "w": 84, "h": 36 },
+      "bet": { "anchor": "wepoker_center", "dx": 21, "dy": 287, "w": 52, "h": 30 },
+      "bet_search": { "anchor": "wepoker_center", "dx": 12, "dy": 282, "w": 82, "h": 40 },
+      "name_box": null,
+      "status": null,
+      "empty_marker": null
+    },
+    {
+      "seat": 1,
+      "name": "",
+      "position": "",
+      "default_status": "unknown",
+      "avatar": { "anchor": "wepoker_center", "dx": -188, "dy": 146, "w": 60, "h": 64 },
+      "chips": { "anchor": "wepoker_center", "dx": -168, "dy": 210, "w": 88, "h": 30 },
+      "chips_search": { "anchor": "wepoker_center", "dx": -172, "dy": 205, "w": 96, "h": 40 },
+      "bet": { "anchor": "wepoker_center", "dx": -107, "dy": 168, "w": 68, "h": 34 },
+      "bet_search": { "anchor": "wepoker_center", "dx": -111, "dy": 162, "w": 76, "h": 46 },
+      "name_box": { "anchor": "wepoker_center", "dx": -182, "dy": 118, "w": 110, "h": 24 },
+      "status": { "anchor": "wepoker_center", "dx": -186, "dy": 145, "w": 76, "h": 24 },
+      "empty_marker": null
+    },
+    {
+      "seat": 2,
+      "name": "",
+      "position": "",
+      "default_status": "unknown",
+      "avatar": { "anchor": "wepoker_center", "dx": -189, "dy": 5, "w": 60, "h": 62 },
+      "chips": { "anchor": "wepoker_center", "dx": -174, "dy": 58, "w": 88, "h": 30 },
+      "chips_search": { "anchor": "wepoker_center", "dx": -178, "dy": 54, "w": 96, "h": 36 },
+      "bet": { "anchor": "wepoker_center", "dx": -110, "dy": 33, "w": 48, "h": 30 },
+      "bet_search": { "anchor": "wepoker_center", "dx": -116, "dy": 28, "w": 60, "h": 40 },
+      "name_box": { "anchor": "wepoker_center", "dx": -190, "dy": -22, "w": 108, "h": 24 },
+      "status": { "anchor": "wepoker_center", "dx": -160, "dy": 19, "w": 72, "h": 24 },
+      "empty_marker": null
+    },
+    {
+      "seat": 3,
+      "name": "",
+      "position": "",
+      "default_status": "unknown",
+      "avatar": { "anchor": "wepoker_center", "dx": -151, "dy": -139, "w": 58, "h": 60 },
+      "chips": { "anchor": "wepoker_center", "dx": -163, "dy": -82, "w": 88, "h": 30 },
+      "chips_search": { "anchor": "wepoker_center", "dx": -166, "dy": -86, "w": 96, "h": 36 },
+      "bet": { "anchor": "wepoker_center", "dx": -105, "dy": -72, "w": 46, "h": 28 },
+      "bet_search": { "anchor": "wepoker_center", "dx": -110, "dy": -78, "w": 58, "h": 38 },
+      "name_box": { "anchor": "wepoker_center", "dx": -176, "dy": -164, "w": 112, "h": 24 },
+      "status": { "anchor": "wepoker_center", "dx": -158, "dy": -126, "w": 74, "h": 24 },
+      "empty_marker": null
+    },
+    {
+      "seat": 4,
+      "name": "",
+      "position": "",
+      "default_status": "unknown",
+      "avatar": { "anchor": "wepoker_center", "dx": -27, "dy": -196, "w": 54, "h": 58 },
+      "chips": { "anchor": "wepoker_center", "dx": -35, "dy": -150, "w": 72, "h": 28 },
+      "chips_search": { "anchor": "wepoker_center", "dx": -38, "dy": -154, "w": 80, "h": 36 },
+      "bet": { "anchor": "wepoker_center", "dx": -10, "dy": -120, "w": 38, "h": 28 },
+      "bet_search": { "anchor": "wepoker_center", "dx": -14, "dy": -126, "w": 48, "h": 38 },
+      "name_box": { "anchor": "wepoker_center", "dx": -42, "dy": -220, "w": 90, "h": 24 },
+      "status": { "anchor": "wepoker_center", "dx": -28, "dy": -184, "w": 56, "h": 24 },
+      "empty_marker": null
+    },
+    {
+      "seat": 5,
+      "name": "",
+      "position": "",
+      "default_status": "unknown",
+      "avatar": { "anchor": "wepoker_center", "dx": 98, "dy": -139, "w": 58, "h": 60 },
+      "chips": { "anchor": "wepoker_center", "dx": 92, "dy": -82, "w": 90, "h": 30 },
+      "chips_search": { "anchor": "wepoker_center", "dx": 88, "dy": -86, "w": 98, "h": 36 },
+      "bet": { "anchor": "wepoker_center", "dx": 56, "dy": -72, "w": 48, "h": 28 },
+      "bet_search": { "anchor": "wepoker_center", "dx": 50, "dy": -78, "w": 60, "h": 38 },
+      "name_box": { "anchor": "wepoker_center", "dx": 88, "dy": -164, "w": 112, "h": 24 },
+      "status": { "anchor": "wepoker_center", "dx": 108, "dy": -126, "w": 72, "h": 24 },
+      "empty_marker": null
+    },
+    {
+      "seat": 6,
+      "name": "",
+      "position": "",
+      "default_status": "unknown",
+      "avatar": { "anchor": "wepoker_center", "dx": 110, "dy": 5, "w": 60, "h": 62 },
+      "chips": { "anchor": "wepoker_center", "dx": 110, "dy": 58, "w": 88, "h": 30 },
+      "chips_search": { "anchor": "wepoker_center", "dx": 106, "dy": 54, "w": 98, "h": 36 },
+      "bet": { "anchor": "wepoker_center", "dx": 78, "dy": 24, "w": 46, "h": 22 },
+      "bet_search": { "anchor": "wepoker_center", "dx": 72, "dy": 20, "w": 58, "h": 30 },
+      "name_box": { "anchor": "wepoker_center", "dx": 104, "dy": -22, "w": 108, "h": 24 },
+      "status": { "anchor": "wepoker_center", "dx": 110, "dy": 19, "w": 74, "h": 24 },
+      "empty_marker": null
+    },
+    {
+      "seat": 7,
+      "name": "",
+      "position": "",
+      "default_status": "unknown",
+      "avatar": { "anchor": "wepoker_center", "dx": 112, "dy": 146, "w": 60, "h": 64 },
+      "chips": { "anchor": "wepoker_center", "dx": 116, "dy": 210, "w": 84, "h": 32 },
+      "chips_search": { "anchor": "wepoker_center", "dx": 112, "dy": 205, "w": 94, "h": 42 },
+      "bet": { "anchor": "wepoker_center", "dx": 82, "dy": 172, "w": 48, "h": 30 },
+      "bet_search": { "anchor": "wepoker_center", "dx": 76, "dy": 166, "w": 60, "h": 40 },
+      "name_box": { "anchor": "wepoker_center", "dx": 112, "dy": 118, "w": 102, "h": 24 },
+      "status": { "anchor": "wepoker_center", "dx": 114, "dy": 145, "w": 78, "h": 24 },
+      "empty_marker": null
+    }
+  ]
+}

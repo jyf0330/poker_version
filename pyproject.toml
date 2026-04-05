@@ -16,7 +16,8 @@ dependencies = [
 ]
 
 [project.scripts]
-poker-vision = "poker_vision.cli:main"
+poker-tracker = "poker_tracker.main:main"
+poker-vision = "poker_tracker.main:main"
 poker-vision-gui = "poker_vision.gui:main"
 
 [tool.setuptools]

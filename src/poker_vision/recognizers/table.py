@@ -1,4 +1,1 @@
-"""
-Stage and action recognition module.
-"""
-
+"""牌局阶段和行动位识别模块。"""

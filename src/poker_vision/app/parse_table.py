@@ -14,7 +14,12 @@ from poker_vision.recognizers.chips import (
 )
 from poker_vision.recognizers.status import infer_player_status, normalize_player_name
 from poker_vision.services.debug_exports import DEBUG_ROOT, export_debug_crops, summarize_crops
-from poker_vision.services.layouts import load_layout, resolve_layout_path, validate_image_size
+from poker_vision.services.layouts import (
+    DEFAULT_LAYOUT_NAME,
+    load_layout,
+    resolve_layout_path,
+    validate_image_size,
+)
 from poker_vision.utils.image import load_image
 
 
@@ -22,7 +27,7 @@ from poker_vision.utils.image import load_image
 def parse_image(
     image_path: Path,
     layout_path: Path | None,
-    layout_name: str = "default_8max",
+    layout_name: str = DEFAULT_LAYOUT_NAME,
 ) -> str:
     image_path = image_path.resolve()
     resolved_layout = resolve_layout_path(layout_path, layout_name)
@@ -180,7 +185,7 @@ def build_table_state(
             if image is not None and scene_status_text is None
             else {"text": None, "confidence": None}
         )
-        chips_value = chips_result["value"] or scene_chips_value
+        chips_value = chips_result["value"] if chips_result["value"] is not None else scene_chips_value
         bet_value = normalize_player_bet(
             seat_id=seat_id,
             scene_status_text=scene_status_text,

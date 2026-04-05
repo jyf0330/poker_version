@@ -1,35 +1,3 @@
-import json
-from dataclasses import asdict, dataclass, field
-from typing import Any, Dict, List, Optional
+from poker_vision.domain.models import HeroState, PlayerState, TableState
 
-
-@dataclass
-class PlayerState:
-    seat: int
-    name: str = ""
-    chips: Optional[float] = None
-    bet: Optional[float] = None
-    position: str = ""
-    status: str = "unknown"
-    confidence: Optional[float] = None
-    meta: Dict[str, Any] = field(default_factory=dict)
-
-
-@dataclass
-class HeroState(PlayerState):
-    cards: List[str] = field(default_factory=list)
-
-
-@dataclass
-class TableState:
-    hero: HeroState
-    stage: str = "unknown"
-    board: List[str] = field(default_factory=list)
-    pot: Optional[float] = None
-    current_bet: Optional[float] = None
-    action_on: Optional[int] = None
-    players: List[PlayerState] = field(default_factory=list)
-    meta: Dict[str, Any] = field(default_factory=dict)
-
-    def model_dump_json(self, indent: int = 2) -> str:
-        return json.dumps(asdict(self), indent=indent, ensure_ascii=False)
+__all__ = ["HeroState", "PlayerState", "TableState"]
