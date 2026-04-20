@@ -1,5 +1,11 @@
 from __future__ import annotations
 
+"""Legacy compatibility surface.
+
+New code should import from ``poker_tracker``. This package remains as a
+compatibility layer while the underlying implementation is migrated.
+"""
+
 from poker_vision.domain.models import HeroState, PlayerState, TableState
 
 __all__ = [

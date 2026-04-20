@@ -1,5 +1,13 @@
 # Thread Notify
 
+`poker_vision.thread_notify` 现在只作为兼容入口保留。
+
+新代码请改用：
+
+```python
+from thread_notify import install_thread_stop_email_notifications_from_env
+```
+
 默认收件人已经设置为 `wtxqwhw1234@163.com`。
 
 如果没有显式设置 `THREAD_NOTIFY_TO`，线程结束邮件会默认发到这个邮箱。

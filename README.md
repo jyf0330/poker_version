@@ -1,6 +1,6 @@
-# 德州扑克截图解析项目
+# 德州扑克桌面状态追踪项目
 
-这个项目用于把固定布局的德州扑克桌面截图解析成结构化 `JSON`，目标是做到：
+这个项目用于把固定布局的德州扑克桌面截图解析成结构化 `JSON`，并收敛到统一的 `poker_tracker` 对外入口，目标是做到：
 
 - 输入一张截图
 - 按布局配置自动裁切关键区域
@@ -28,6 +28,19 @@
 - `hero`
 - `players`
 
+## 当前包边界
+
+- `poker_tracker` 是当前唯一主包和推荐入口
+- `poker_vision` 暂时保留为兼容层，内部识别实现仍主要位于这里
+- `thread_notify` 是中性的线程通知工具包，不再挂在扑克领域包名下
+- `openai_usage_widget` 是独立小工具，不属于扑克解析主流程
+
+这意味着：
+
+- 新代码、新脚本、新文档优先引用 `poker_tracker`
+- 老入口可以继续用，但不再作为主叙事继续扩张
+- 后续重构目标是把兼容层继续压薄，而不是再增加第三套入口
+
 ## 目录说明
 
 ```text
@@ -52,14 +65,23 @@ D:\MyProject
 │  ├─ output
 │  └─ debug
 ├─ src
-│  └─ poker_vision
-│     ├─ cli.py
-│     ├─ parser.py
-│     ├─ app
-│     ├─ domain
-│     ├─ recognizers
-│     ├─ services
-│     └─ utils
+│  ├─ poker_tracker
+│  │  ├─ main.py
+│  │  ├─ core
+│  │  ├─ model
+│  │  ├─ storage
+│  │  └─ ui
+│  ├─ poker_vision
+│  │  ├─ cli.py
+│  │  ├─ parser.py
+│  │  ├─ app
+│  │  ├─ domain
+│  │  ├─ recognizers
+│  │  ├─ services
+│  │  ├─ thread_notify
+│  │  └─ utils
+│  ├─ thread_notify
+│  └─ openai_usage_widget
 └─ tests
 ```
 
@@ -115,7 +137,7 @@ pip install -r requirements.txt
 
 ## 运行
 
-新入口优先：
+主入口：
 
 ```powershell
 $env:PYTHONPATH='D:\MyProject\src'
@@ -130,7 +152,7 @@ poker-tracker "D:\MyProject\samples\raw\搜狗截图20260404175818.png"
 
 默认布局已经切到 `wepoker_mobile_8max`，所以手机长图样例可以直接跑通；如果要显式指定别的布局，继续传 `--layout-name` 即可。
 
-旧入口仍保留为兼容层：
+兼容入口仍保留：
 
 ```powershell
 $env:PYTHONPATH='D:\MyProject\src'
@@ -149,6 +171,37 @@ python -m poker_vision.gui
 ```text
 D:\MyProject\启动测试界面.bat
 ```
+
+## OpenAI 用量桌面悬浮窗
+
+如果你想在桌面上常驻查看 OpenAI 用量，可以运行这个独立小工具：
+
+```text
+D:\MyProject\启动OpenAI额度桌面悬浮窗.bat
+```
+
+或命令行启动：
+
+```powershell
+$env:PYTHONPATH='D:\MyProject\src'
+python -m openai_usage_widget.app
+```
+
+这个窗口会显示：
+
+- 今日成本
+- 近 7 天成本
+- 本月成本
+- 月预算剩余（如果你设置了月预算）
+
+注意：
+
+- 这个工具读取的是 OpenAI 官方组织成本接口
+- 通常需要 `Admin API Key`
+- 普通项目 Key 很可能会返回 `401/403`
+- 官方目前没有稳定公开的“剩余额度余额”接口，所以这里显示的是“成本/预算剩余”，不是账号余额
+
+这个工具与扑克解析主链路解耦，后续如果继续演进，优先按独立子项目对待。
 
 界面里已经提供：
 

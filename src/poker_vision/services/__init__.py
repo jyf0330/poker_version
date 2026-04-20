@@ -1,6 +1,6 @@
 """Shared services for layout resolution and debug exports."""
 
-from poker_vision.thread_notify import (
+from thread_notify import (
     EmailConfig,
     EmailNotifier,
     NotifyingThread,

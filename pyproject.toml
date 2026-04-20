@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "poker-vision"
+name = "poker-tracker"
 version = "0.1.0"
-description = "Parse fixed-layout poker screenshots into structured JSON."
+description = "Track poker table state from fixed-layout screenshots."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -19,6 +19,7 @@ dependencies = [
 poker-tracker = "poker_tracker.main:main"
 poker-vision = "poker_tracker.main:main"
 poker-vision-gui = "poker_vision.gui:main"
+openai-usage-widget = "openai_usage_widget.app:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}

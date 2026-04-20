@@ -1,4 +1,4 @@
-from poker_vision.thread_notify.email_notifications import (
+from thread_notify import (
     DEFAULT_THREAD_NOTIFY_RECIPIENTS,
     EmailConfig,
     EmailNotifier,
