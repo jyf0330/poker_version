@@ -49,12 +49,23 @@ D:\MyProject
 ├─ CHANGELOG.md
 ├─ pyproject.toml
 ├─ requirements.txt
+├─ artifacts
+│  ├─ logs
+│  ├─ releases
+│  └─ tmp
+├─ backups
+│  └─ context_menu
 ├─ configs
 │  └─ tables
 │     ├─ layout_index.json
 │     ├─ default_8max.json
 │     ├─ app_variant_a_8max.json
 │     └─ wepoker_mobile_8max.json
+├─ reports
+│  └─ skills_inventory
+├─ research
+│  ├─ notebooks
+│  └─ workbench
 ├─ assets
 │  └─ templates
 │     ├─ cards
@@ -82,8 +93,20 @@ D:\MyProject
 │  │  └─ utils
 │  ├─ thread_notify
 │  └─ openai_usage_widget
+├─ tools
+│  └─ windows
 └─ tests
 ```
+
+根目录整理后的约定：
+
+- 用户常用启动器仍放在根目录，方便双击启动
+- Windows 维护脚本统一放到 `tools/windows/`
+- 临时文件和日志统一落到 `artifacts/`
+- 发布产物统一放到 `artifacts/releases/`
+- 备份类目录统一放到 `backups/`
+- 一次性分析报告统一放到 `reports/`
+- notebook 和实验性工作台统一放到 `research/`
 
 ## 布局设计原则
 

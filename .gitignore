@@ -7,6 +7,16 @@ __pycache__/
 .venv/
 venv/
 env/
+.omx/
+
+artifacts/logs/*
+!artifacts/logs/.gitkeep
+artifacts/tmp/*
+!artifacts/tmp/.gitkeep
+backups/context_menu/*
+!backups/context_menu/.gitkeep
+reports/skills_inventory/*
+!reports/skills_inventory/.gitkeep
 
 tmp_*/
 samples/debug/
