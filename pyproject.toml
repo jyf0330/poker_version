@@ -12,14 +12,19 @@ dependencies = [
   "opencv-python",
   "Pillow",
   "rapidocr_onnxruntime",
-  "onnxruntime-directml==1.23.0",
+  "onnxruntime-directml==1.23.0; sys_platform == 'win32'",
+  "onnxruntime>=1.19,<2; sys_platform != 'win32'",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<9",
 ]
 
 [project.scripts]
 poker-tracker = "poker_tracker.main:main"
 poker-vision = "poker_tracker.main:main"
 poker-vision-gui = "poker_vision.gui:main"
-openai-usage-widget = "openai_usage_widget.app:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}

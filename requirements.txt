@@ -1,4 +1,6 @@
 opencv-python
 Pillow
 rapidocr_onnxruntime
-onnxruntime-directml==1.23.0
+onnxruntime-directml==1.23.0; sys_platform == "win32"
+onnxruntime>=1.19,<2; sys_platform != "win32"
+pytest>=8,<9

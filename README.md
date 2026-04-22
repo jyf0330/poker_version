@@ -33,7 +33,6 @@
 - `poker_tracker` 是当前唯一主包和推荐入口
 - `poker_vision` 暂时保留为兼容层，内部识别实现仍主要位于这里
 - `thread_notify` 是中性的线程通知工具包，不再挂在扑克领域包名下
-- `openai_usage_widget` 是独立小工具，不属于扑克解析主流程
 
 这意味着：
 
@@ -92,7 +91,6 @@ D:\MyProject
 │  │  ├─ thread_notify
 │  │  └─ utils
 │  ├─ thread_notify
-│  └─ openai_usage_widget
 ├─ tools
 │  └─ windows
 └─ tests
@@ -158,6 +156,12 @@ D:\MyProject
 pip install -r requirements.txt
 ```
 
+这份依赖清单已经按平台做了兼容：
+
+- Windows 会安装 `onnxruntime-directml`
+- macOS 和 Linux 会安装普通 `onnxruntime`
+- `pytest` 也会一并安装，便于直接跑最小校验
+
 ## 运行
 
 主入口：
@@ -165,6 +169,12 @@ pip install -r requirements.txt
 ```powershell
 $env:PYTHONPATH='D:\MyProject\src'
 python -m poker_tracker.main "D:\MyProject\samples\raw\搜狗截图20260404175818.png"
+```
+
+macOS 或 Linux 可以这样运行：
+
+```bash
+PYTHONPATH=src python -m poker_tracker.main "samples/raw/搜狗截图20260404175818.png"
 ```
 
 或安装后直接用控制台命令：
@@ -195,37 +205,6 @@ python -m poker_vision.gui
 D:\MyProject\启动测试界面.bat
 ```
 
-## OpenAI 用量桌面悬浮窗
-
-如果你想在桌面上常驻查看 OpenAI 用量，可以运行这个独立小工具：
-
-```text
-D:\MyProject\启动OpenAI额度桌面悬浮窗.bat
-```
-
-或命令行启动：
-
-```powershell
-$env:PYTHONPATH='D:\MyProject\src'
-python -m openai_usage_widget.app
-```
-
-这个窗口会显示：
-
-- 今日成本
-- 近 7 天成本
-- 本月成本
-- 月预算剩余（如果你设置了月预算）
-
-注意：
-
-- 这个工具读取的是 OpenAI 官方组织成本接口
-- 通常需要 `Admin API Key`
-- 普通项目 Key 很可能会返回 `401/403`
-- 官方目前没有稳定公开的“剩余额度余额”接口，所以这里显示的是“成本/预算剩余”，不是账号余额
-
-这个工具与扑克解析主链路解耦，后续如果继续演进，优先按独立子项目对待。
-
 界面里已经提供：
 
 - `选择图片`
@@ -242,11 +221,11 @@ python -m poker_tracker.main "D:\MyProject\samples\raw\搜狗截图2026040417581
 
 ## 示例输出
 
-项目里已经附带本轮样例输出，可参考：
+当前仓库默认附带的是原始样例图：
 
-- `samples/output/搜狗截图20260404172516.json`
-- `samples/output/搜狗截图20260404175818.json`
-- `samples/output/搜狗截图20260404175900.json`
+- `samples/raw/搜狗截图20260404172516.png`
+- `samples/raw/搜狗截图20260404175818.png`
+- `samples/raw/搜狗截图20260404175900.png`
 
 ## 当前已知问题
 
